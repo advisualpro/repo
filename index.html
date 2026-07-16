@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CosmoExpert / cosmoexpert.pro — Маркетинговый аудит 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --brand:       #18369F;
+    --brand-light: #EAEDF8;
+    --brand-mid:   #4a63c0;
+    --red:         #be2f21; --red-bg: #FEF2F2; --red-border: #FECACA;
+    --text:        #14162b;
+    --text-muted:  #64677e;
+    --text-light:  #9a9db0;
+    --bg:          #F5F5F2;
+    --white:       #FFFFFF;
+    --border:      #E6E5EF;
+    --border-light:#F1F0F6;
+    --yellow:      #B45309; --yellow-bg: #FFFBEB; --yellow-border: #FDE68A;
+    --green:       #059669; --green-bg:  #ECFDF5; --green-border:  #A7F3D0;
+    --orange:      #EA580C; --orange-bg: #FFF7ED; --orange-border: #FED7AA;
+    --gold:        #B08948; --gold-bg: #FBF7EF;
+    --shadow:    0 1px 3px rgba(24,54,159,0.07), 0 1px 2px rgba(24,54,159,0.04);
+    --shadow-md: 0 4px 16px rgba(24,54,159,0.10);
+  }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+  .app { display: flex; min-height: 100vh; }
+
+  .sidebar { width: 240px; min-width: 240px; background: var(--white); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; overflow-y: auto; }
+  .sidebar-logo { padding: 22px 20px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+  .logo-badge { width: 36px; height: 36px; background: var(--brand); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color:#fff; font-weight:900; font-size:16px; }
+  .logo-name { font-size: 15px; font-weight: 800; color: var(--brand); letter-spacing: -0.3px; }
+  .logo-sub { font-size: 10px; color: var(--text-muted); margin-top: 1px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; }
+  .sidebar-nav { padding: 12px; flex: 1; }
+  .nav-section { font-size: 9px; font-weight: 700; color: var(--text-light); letter-spacing: 1.5px; text-transform: uppercase; padding: 0 8px; margin: 16px 0 4px; }
+  .nav-section:first-child { margin-top: 4px; }
+  .nav-item { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 500; color: var(--text-muted); transition: all 0.12s; text-decoration: none; }
+  .nav-item:hover { background: var(--bg); color: var(--text); }
+  .nav-item.active { background: var(--brand-light); color: var(--brand); font-weight: 600; }
+  .nav-item .icon { font-size: 13px; width: 16px; text-align: center; }
+  .sidebar-footer { padding: 14px 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); line-height: 1.6; }
+  .sidebar-footer strong { color: var(--text); }
+
+  .main { margin-left: 240px; flex: 1; }
+  .topbar { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 36px; height: 50px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+  .topbar-title { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .topbar-badge { background: var(--brand-light); color: var(--brand); font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+
+  .hero { background: linear-gradient(135deg, #101f66 0%, #18369F 55%, #2f4dbf 100%); padding: 44px 36px 40px; color: white; position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; right: -60px; top: -60px; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,0.05); }
+  .hero-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; opacity: 0.7; margin-bottom: 10px; }
+  .hero-title { font-size: 28px; font-weight: 800; line-height: 1.25; letter-spacing: -0.5px; margin-bottom: 10px; }
+  .hero-title span { color: #d9b878; }
+  .hero-sub { font-size: 13px; opacity: 0.8; margin-bottom: 20px; max-width: 680px; line-height: 1.6; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-tag { background: rgba(255,255,255,0.13); color: white; font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 20px; }
+  .hero-tag-warn { background: rgba(190,47,33,0.42); }
+  .hero-tag-ok { background: rgba(5,150,105,0.4); }
+
+  .content { padding: 32px 36px; }
+  .section { margin-bottom: 40px; scroll-margin-top: 62px; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .section-title { font-size: 16px; font-weight: 700; white-space: nowrap; }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+  .section-note { font-size:12px; color:var(--text-muted); margin: -8px 0 16px; max-width: 740px; line-height:1.6; }
+
+  .grid { display: grid; gap: 14px; }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
+  .card-sm { padding: 16px 18px; }
+
+  .kpi-label { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+  .kpi-value { font-size: 30px; font-weight: 800; line-height: 1.1; margin: 6px 0 4px; letter-spacing: -1px; }
+  .kpi-sub { font-size: 12px; color: var(--text-muted); }
+  .kpi-trend { font-size: 11px; font-weight: 600; margin-top: 8px; padding: 3px 8px; border-radius: 4px; display: inline-block; }
+  .c-brand  { color: var(--brand); }
+  .c-red    { color: var(--red); }
+  .c-yellow { color: var(--yellow); }
+  .c-green  { color: var(--green); }
+  .t-bad  { background: var(--red-bg);    color: var(--red); }
+  .t-warn { background: var(--yellow-bg); color: var(--yellow); }
+  .t-ok   { background: var(--green-bg);  color: var(--green); }
+
+  .badge { display: inline-flex; align-items: center; padding: 3px 9px; font-size: 11px; font-weight: 600; border-radius: 20px; }
+  .b-brand  { background: var(--brand-light); color: var(--brand); }
+  .b-red    { background: var(--red-bg);    color: var(--red);    border: 1px solid var(--red-border); }
+  .b-yellow { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
+  .b-green  { background: var(--green-bg);  color: var(--green);  border: 1px solid var(--green-border); }
+  .b-orange { background: var(--orange-bg); color: var(--orange); border: 1px solid var(--orange-border); }
+  .b-gray   { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); }
+
+  .market-band { background: linear-gradient(135deg,#101f66,#18369F); border-radius:14px; padding:24px 26px; color:#fff; display:grid; grid-template-columns: repeat(4,1fr); gap:20px; box-shadow:var(--shadow-md); }
+  .mb-item .mb-num { font-size:26px; font-weight:800; letter-spacing:-0.8px; color:#d9b878; }
+  .mb-item .mb-lbl { font-size:12px; opacity:0.82; margin-top:4px; line-height:1.4; }
+
+  .diag { display: flex; gap: 12px; padding: 14px 16px; border-radius: 10px; margin-bottom: 8px; border: 1px solid; align-items: flex-start; }
+  .diag-bad  { background: var(--red-bg);    border-color: var(--red-border); }
+  .diag-warn { background: var(--yellow-bg); border-color: var(--yellow-border); }
+  .diag-ok   { background: var(--green-bg);  border-color: var(--green-border); }
+  .diag-ico { font-size: 15px; flex-shrink: 0; }
+  .diag-t { font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+  .diag-d { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  .jtbd-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
+  .jtbd-type { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+  .jtbd-job  { font-size: 15px; font-weight: 700; line-height: 1.4; margin-bottom: 10px; }
+  .jtbd-trigger { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+  .jtbd-trigger strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+
+  .persona { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 22px; box-shadow: var(--shadow); }
+  .persona-avatar { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 14px; }
+  .persona-name { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+  .persona-role { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
+  .persona-row { display: flex; gap: 8px; font-size: 12px; margin-bottom: 6px; align-items: flex-start; }
+  .persona-lbl { color: var(--text-muted); min-width: 74px; flex-shrink: 0; font-weight: 500; }
+  .persona-val { color: var(--text); line-height: 1.4; }
+
+  .comp-head { display: grid; grid-template-columns: 180px 1fr 1fr 1fr auto; gap: 14px; padding: 8px 16px; border-bottom: 2px solid var(--border); }
+  .comp-head-lbl { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .comp-row { display: grid; grid-template-columns: 180px 1fr 1fr 1fr auto; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--border-light); align-items: start; }
+  .comp-row:last-child { border-bottom: none; }
+  .comp-row.highlight-row { background: var(--brand-light); border-radius: 8px; }
+  .comp-name { font-weight: 700; font-size: 13px; }
+  .comp-city { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .comp-text { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+  .matrix-wrap { overflow-x: auto; }
+  .matrix { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .matrix th { padding: 10px 12px; font-size: 11px; font-weight: 700; text-align: center; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 2px solid var(--border); }
+  .matrix th.param { text-align: left; width: 220px; }
+  .matrix th.highlight { background: var(--brand-light); color: var(--brand); }
+  .matrix td { padding: 10px 12px; border-bottom: 1px solid var(--border-light); text-align: center; }
+  .matrix td.param { text-align: left; font-weight: 600; color: var(--text); }
+  .matrix td.highlight { background: rgba(24,54,159,0.04); }
+  .matrix tr:last-child td { border-bottom: none; }
+  .matrix tr:hover td { background: var(--bg); }
+  .check   { color: var(--green);  font-size: 15px; }
+  .cross   { color: var(--red);    font-size: 15px; }
+  .partial { color: var(--yellow); font-size: 15px; }
+
+  .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .swot-card { border-radius: 12px; padding: 20px; border: 1px solid; }
+  .swot-s { background: var(--green-bg);  border-color: var(--green-border); }
+  .swot-w { background: var(--red-bg);    border-color: var(--red-border); }
+  .swot-o { background: var(--brand-light); border-color: #cdd3ee; }
+  .swot-t { background: var(--yellow-bg); border-color: var(--yellow-border); }
+  .swot-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+  .swot-s .swot-label { color: var(--green); }
+  .swot-w .swot-label { color: var(--red); }
+  .swot-o .swot-label { color: var(--brand); }
+  .swot-t .swot-label { color: var(--yellow); }
+  .swot-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .swot-list li { font-size: 13px; color: var(--text); display: flex; gap: 8px; line-height: 1.4; }
+  .swot-list li::before { content: '•'; font-weight: 800; flex-shrink: 0; }
+  .swot-s li::before { color: var(--green); }
+  .swot-w li::before { color: var(--red); }
+  .swot-o li::before { color: var(--brand); }
+  .swot-t li::before { color: var(--yellow); }
+
+  .funnel-step { display: flex; align-items: stretch; gap: 14px; margin-bottom: 8px; }
+  .funnel-bar { width: 4px; border-radius: 2px; flex-shrink: 0; min-height: 40px; }
+  .funnel-body { flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .funnel-stage { font-weight: 700; font-size: 13px; }
+  .funnel-desc { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+  .funnel-gap { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: var(--red); padding: 3px 0 3px 18px; }
+  .funnel-gap::before { content: '↓ Потеря:'; color: var(--red); }
+
+  .pos-map { position: relative; width: 100%; height: 340px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .axis-x { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: var(--border); }
+  .axis-y { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border); }
+  .axis-label { position: absolute; font-size: 10px; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.8px; }
+  .al-top    { top: 10px; left: 50%; transform: translateX(-50%); }
+  .al-bottom { bottom: 10px; left: 50%; transform: translateX(-50%); }
+  .al-left   { left: 10px; top: 50%; transform: translateY(-50%); max-width:130px; }
+  .al-right  { right: 10px; top: 50%; transform: translateY(-50%); max-width:130px; text-align:right; }
+  .pos-dot { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 4px; transform: translate(-50%, -50%); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+  .dot-label { font-size: 10px; font-weight: 700; white-space: nowrap; padding: 2px 6px; border-radius: 4px; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+  .growth-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; display: flex; gap: 16px; box-shadow: var(--shadow); }
+  .growth-num { width: 36px; height: 36px; min-width: 36px; border-radius: 10px; background: var(--brand-light); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: var(--brand); flex-shrink: 0; }
+  .growth-body { flex: 1; }
+  .growth-title { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+  .growth-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .growth-meta { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+  .phase-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 22px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .phase-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 12px 12px 0 0; }
+  .ph1::before { background: var(--red); }
+  .ph2::before { background: var(--brand); }
+  .ph3::before { background: var(--green); }
+  .phase-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 5px; }
+  .phase-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .phase-period { font-size: 12px; color: var(--brand); font-weight: 600; margin-bottom: 14px; }
+  .phase-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .phase-list li { font-size: 13px; color: var(--text-muted); display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; }
+  .phase-list li::before { content: '→'; color: var(--brand); font-weight: 700; flex-shrink: 0; }
+
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+  .stat-item { padding: 20px; text-align: center; border-right: 1px solid var(--border); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-size: 26px; font-weight: 800; color: var(--brand); letter-spacing: -0.8px; }
+  .stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+
+  .ch-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border-light); }
+  .ch-row:last-child { border-bottom: none; }
+  .ch-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight:800; color:#fff; flex-shrink: 0; }
+  .ch-name { font-weight: 700; font-size: 13px; }
+  .ch-url  { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .ch-metric { text-align: right; }
+  .ch-num { font-size: 15px; font-weight: 800; }
+  .ch-lbl { font-size: 10px; color: var(--text-muted); }
+
+  .cta-block { background: linear-gradient(135deg, #101f66 0%, #18369F 60%, #2f4dbf 100%); border-radius: 16px; padding: 40px; text-align: center; color: white; box-shadow: var(--shadow-md); }
+  .cta-title { font-size: 22px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; line-height: 1.3; }
+  .cta-desc { font-size: 14px; opacity: 0.85; max-width: 560px; margin: 0 auto 28px; line-height: 1.7; }
+  .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none; }
+  .btn-white { background: white; color: var(--brand); }
+  .btn-ghost { background: rgba(255,255,255,0.15); color: white; border: 1.5px solid rgba(255,255,255,0.35); }
+
+  @media (max-width: 1200px) {
+    .g4 { grid-template-columns: repeat(2, 1fr); }
+    .g3 { grid-template-columns: repeat(2, 1fr); }
+    .stat-row, .market-band { grid-template-columns: repeat(2, 1fr); }
+  }
+  .mob-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--border); z-index: 200; overflow-x: auto; padding: 8px 12px; gap: 4px; box-shadow: 0 -2px 12px rgba(0,0,0,0.08); }
+  .mob-nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 10px; border-radius: 8px; font-size: 10px; font-weight: 600; color: var(--text-muted); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+  .mob-nav-item.active { background: var(--brand-light); color: var(--brand); }
+  .mob-nav-item .micon { font-size: 16px; }
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .mob-nav { display: flex; }
+    .content { padding: 16px; padding-bottom: 80px; }
+    .hero { padding: 24px 16px 28px; }
+    .hero-title { font-size: 20px; }
+    .topbar { padding: 0 16px; }
+    .g4, .g3, .g2 { grid-template-columns: 1fr; }
+    .swot-grid { grid-template-columns: 1fr; }
+    .stat-row, .market-band { grid-template-columns: repeat(2, 1fr); }
+    .matrix { min-width: 660px; }
+    .growth-card { flex-direction: column; gap: 10px; }
+    .comp-row { grid-template-columns: 1fr; gap: 6px; }
+    .comp-row > div:nth-child(3), .comp-row > div:nth-child(4) { display: none; }
+    .cta-block { padding: 28px 20px; }
+    .pos-map { height: 260px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">CE</div>
+    <div>
+      <div class="logo-name">CosmoExpert</div>
+      <div class="logo-sub">Маркетинговый аудит</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Состояние</div>
+    <a class="nav-item active" href="#metrics"><span class="icon">📊</span> Метрики</a>
+    <a class="nav-item" href="#market"><span class="icon">📈</span> Рынок</a>
+    <a class="nav-item" href="#channels"><span class="icon">📡</span> Каналы</a>
+    <a class="nav-item" href="#diagnosis"><span class="icon">🔍</span> Диагноз</a>
+    <div class="nav-section">Пациенты</div>
+    <a class="nav-item" href="#jtbd"><span class="icon">🎯</span> JTBD</a>
+    <a class="nav-item" href="#personas"><span class="icon">👤</span> Персоны</a>
+    <div class="nav-section">Рынок</div>
+    <a class="nav-item" href="#competitors"><span class="icon">🏁</span> Конкуренты</a>
+    <a class="nav-item" href="#matrix"><span class="icon">🗂</span> Сравнение</a>
+    <a class="nav-item" href="#positioning"><span class="icon">🗺</span> Позиционирование</a>
+    <a class="nav-item" href="#swot"><span class="icon">⚖️</span> SWOT</a>
+    <div class="nav-section">Маркетинг</div>
+    <a class="nav-item" href="#funnel"><span class="icon">🔽</span> Воронка</a>
+    <div class="nav-section">Стратегия</div>
+    <a class="nav-item" href="#growth"><span class="icon">🚀</span> Точки роста</a>
+    <a class="nav-item" href="#roadmap"><span class="icon">📅</span> Роадмап</a>
+    <a class="nav-item" href="#cta"><span class="icon">✅</span> Следующий шаг</a>
+  </nav>
+  <div class="sidebar-footer">Июль 2026<br><strong>cosmoexpert.pro</strong></div>
+</aside>
+
+<div class="main">
+<div class="topbar">
+  <span class="topbar-title">Маркетинговый аудит · CosmoExpert · Санкт-Петербург · Июль 2026</span>
+  <span class="topbar-badge">⚡ Премиум-продукт — тихий маркетинг</span>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Полный маркетинговый аудит · 2026</div>
+  <div class="hero-title">CosmoExpert — клиника индивидуальной косметологии<br><span>«Ferrari в мире аппаратов»</span></div>
+  <div class="hero-sub">Премиум-эстетическая медицина · СПб, наб. Обводного канала · 13 врачей · лицензия · доказательный подход. Рынок инъекционной косметологии растёт на 20%/год. Репутация сильная (5.0 на 2ГИС, 200+ отзывов, награды), но визуальная витрина «до/после» в соцсетях и охват под неё почти не работают — здесь и лежит рост.</div>
+  <div class="hero-tags">
+    <span class="hero-tag">Премиум-сегмент</span>
+    <span class="hero-tag">13 врачей · дерматологи</span>
+    <span class="hero-tag hero-tag-ok">✅ Лицензия + оборудование</span>
+    <span class="hero-tag hero-tag-ok">✅ 5.0 на 2ГИС · 200+ отзывов</span>
+    <span class="hero-tag hero-tag-warn">⚡ Нет Instagram · «до/после» не в контенте</span>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- МЕТРИКИ -->
+<div id="metrics" class="section">
+  <div class="section-header"><div class="section-title">Метрики — текущее состояние</div><div class="section-line"></div></div>
+  <p class="section-note">Собрано из открытых источников (сайт + соцсети, июль 2026). Поток пациентов, средний чек, LTV, рейтинги на отзовиках — на верификации у клиента.</p>
+  <div class="stat-row" style="margin-bottom:14px">
+    <div class="stat-item"><div class="stat-num">13</div><div class="stat-lbl">врачей-косметологов<br>+ дерматологи</div></div>
+    <div class="stat-item"><div class="stat-num">от 2200 ₽</div><div class="stat-lbl">порог входа<br>ботулинотерапия</div></div>
+    <div class="stat-item"><div class="stat-num">5,0</div><div class="stat-lbl">рейтинг на 2ГИС<br>201 отзыв, 134 фото</div></div>
+    <div class="stat-item"><div class="stat-num">166+</div><div class="stat-lbl">отзывов ПроДокторов<br>врачи — призёры'25</div></div>
+  </div>
+  <div class="grid g4">
+    <div class="card card-sm"><div class="kpi-label">Лицензия + врачи</div><div class="kpi-value c-green">есть</div><div class="kpi-sub">на рынке 44% ботокса — вне клиник</div><div class="kpi-trend t-ok">↑ Главный аргумент доверия</div></div>
+    <div class="card card-sm"><div class="kpi-label">Instagram (визуал)</div><div class="kpi-value c-red">нет</div><div class="kpi-sub">осн. канал «до/после» пуст (VK/YT — проверить)</div><div class="kpi-trend t-bad">↓ Визуальная витрина не работает</div></div>
+    <div class="card card-sm"><div class="kpi-label">Контент «до/после»</div><div class="kpi-value c-yellow">на сайте</div><div class="kpi-sub">но не работает в соцсетях/рекламе</div><div class="kpi-trend t-warn">→ Актив не масштабируется</div></div>
+    <div class="card card-sm"><div class="kpi-label">Репутация (отзовики)</div><div class="kpi-value c-green">сильная</div><div class="kpi-sub">5.0 · 200+ отзывов · награды ПроДокторов'25</div><div class="kpi-trend t-ok">↑ Готовый актив — не капитализирован</div></div>
+  </div>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card card-sm"><div class="kpi-label">Соцсети сейчас</div><div class="kpi-value c-yellow">TG + WA</div><div class="kpi-sub">только для записи, не для охвата</div><div class="kpi-trend t-warn">→ Каналы связи, не привлечения</div></div>
+    <div class="card card-sm"><div class="kpi-label">Оффер / позиционирование</div><div class="kpi-value c-yellow">6/10</div><div class="kpi-sub">«Ferrari аппаратов» — ярко, но абстрактно</div><div class="kpi-trend t-warn">→ Не переведено в выгоду</div></div>
+    <div class="card card-sm"><div class="kpi-label">Яндекс.Карты / 2ГИС</div><div class="kpi-value c-green">есть 5.0</div><div class="kpi-sub">рейтинг-виджет вшит на сайт</div><div class="kpi-trend t-ok">↑ База сильная — усилить фото/ответы</div></div>
+    <div class="card card-sm"><div class="kpi-label">Повторные визиты / LTV</div><div class="kpi-value c-brand">высокий</div><div class="kpi-sub">косметология = регулярность</div><div class="kpi-trend t-ok">↑ Удержание недооценено</div></div>
+  </div>
+</div>
+
+<!-- РЫНОК -->
+<div id="market" class="section">
+  <div class="section-header"><div class="section-title">Рынок — попутный ветер</div><div class="section-line"></div></div>
+  <p class="section-note">Данные по рынку РФ, 2025 (РБК, inpharm/«Право на здоровье»). Категория растёт двузначными темпами — спрос есть, вопрос в том, кто его перехватит.</p>
+  <div class="market-band">
+    <div class="mb-item"><div class="mb-num">59 млрд ₽</div><div class="mb-lbl">рынок инъекционной косметологии РФ, 2025</div></div>
+    <div class="mb-item"><div class="mb-num">+32%</div><div class="mb-lbl">рост числа процедур за год</div></div>
+    <div class="mb-item"><div class="mb-num">29,7%</div><div class="mb-lbl">рынка — ботулинотерапия (ядро прайса CosmoExpert)</div></div>
+    <div class="mb-item"><div class="mb-num">44%</div><div class="mb-lbl">ботокса делается вне лицензированных клиник → окно доверия</div></div>
+  </div>
+</div>
+
+<!-- КАНАЛЫ -->
+<div id="channels" class="section">
+  <div class="section-header"><div class="section-title">Каналы присутствия</div><div class="section-line"></div></div>
+  <div class="card">
+    <div class="ch-row"><div class="ch-icon" style="background:var(--brand)">🌐</div><div style="flex:1"><div class="ch-name">Сайт cosmoexpert.pro</div><div class="ch-url">онлайн-запись · «индивидуальный план» · портфолио до/после</div></div><div class="ch-metric" style="margin-right:16px"><div class="ch-num c-green">есть база</div><div class="ch-lbl">запись+портфолио</div></div><span class="badge b-yellow">Основа есть, SEO/конверсия — проверить</span></div>
+    <div class="ch-row"><div class="ch-icon" style="background:#C13584">IG</div><div style="flex:1"><div class="ch-name">Instagram</div><div class="ch-url">не найден (в РФ ограничен)</div></div><div class="ch-metric" style="margin-right:16px"><div class="ch-num c-red">нет</div><div class="ch-lbl">визуал/до-после</div></div><span class="badge b-red">Визуальная витрина не ведётся нигде</span></div>
+    <div class="ch-row"><div class="ch-icon" style="background:#4a76a8">VK</div><div style="flex:1"><div class="ch-name">ВКонтакте / YouTube</div><div class="ch-url">не залинкованы на сайте · в агрегаторах есть</div></div><div class="ch-metric" style="margin-right:16px"><div class="ch-num c-yellow">проверить</div><div class="ch-lbl">и ввести в воронку</div></div><span class="badge b-yellow">Есть, но не работают на охват</span></div>
+    <div class="ch-row"><div class="ch-icon" style="background:#2ca5e0">TG</div><div style="flex:1"><div class="ch-name">Telegram</div><div class="ch-url">t.me/cosmoexpert_adm</div></div><div class="ch-metric" style="margin-right:16px"><div class="ch-num c-yellow">для записи</div><div class="ch-lbl">не контент</div></div><span class="badge b-yellow">Канал связи, не привлечения</span></div>
+    <div class="ch-row"><div class="ch-icon" style="background:var(--green)">🗺</div><div style="flex:1"><div class="ch-name">Яндекс.Карты / 2ГИС</div><div class="ch-url">рейтинг-виджет вшит на сайт</div></div><div class="ch-metric" style="margin-right:16px"><div class="ch-num c-green">5.0</div><div class="ch-lbl">201 отзыв</div></div><span class="badge b-green">Сильно — усилить фото/ответы</span></div>
+    <div class="ch-row"><div class="ch-icon" style="background:#00b0a0">⭐</div><div style="flex:1"><div class="ch-name">Отзовики: ПроДокторов, НаПоправку, 2ГИС</div><div class="ch-url">репутация врачей</div></div><div class="ch-metric" style="margin-right:16px"><div class="ch-num c-green">166+123</div><div class="ch-lbl">отзывов · награды'25</div></div><span class="badge b-green">Сильный актив — капитализировать</span></div>
+  </div>
+</div>
+
+<!-- ДИАГНОЗ -->
+<div id="diagnosis" class="section">
+  <div class="section-header"><div class="section-title">Диагноз: что мешает потоку</div><div class="section-line"></div></div>
+  <div class="grid g2">
+    <div>
+      <div class="diag diag-bad"><div class="diag-ico">🔴</div><div><div class="diag-t">Нет активной визуальной витрины «до/после»</div><div class="diag-d">Косметолога выбирают глазами: «до/после», видео процедур, лица врачей. Instagram отсутствует, VK/YouTube есть, но не ведутся и не наполнены — клиника невидима в ленте и не может системно вести таргет.</div></div></div>
+      <div class="diag diag-bad"><div class="diag-ico">🔴</div><div><div class="diag-t">«До/после» заперты на сайте</div><div class="diag-d">Главный маркетинговый актив премиум-клиники — результаты — не превращаются в контент и рекламу. На сайт ещё надо попасть; в ленте и Картах — нет.</div></div></div>
+      <div class="diag diag-ok"><div class="diag-ico">🟢</div><div><div class="diag-t">Репутация сильная — но не превращена в маркетинг</div><div class="diag-d">5.0 на 2ГИС (201 отзыв), 166 на ПроДокторов, награды ПроДокторов'25. Актив есть, но не капитализирован: не вынесен в контент, рекламу, соцдоказательство на сайте и в таргете.</div></div></div>
+    </div>
+    <div>
+      <div class="diag diag-warn"><div class="diag-ico">🟡</div><div><div class="diag-t">Оффер яркий, но абстрактный</div><div class="diag-d">«Ferrari в мире аппаратов» цепляет, но не отвечает на «что я получу и почему безопасно». Нужен перевод в выгоду + доверие (врачи, лицензия, доказательность).</div></div></div>
+      <div class="diag diag-warn"><div class="diag-ico">🟡</div><div><div class="diag-t">Низкая узнаваемость бренда</div><div class="diag-d">Репутация и Карты сильные, но верх воронки узкий: клиника не «на слуху» на фоне сетей (Медиэстетик, Милано, Luaclinic). Нет системного охватного контента и личных брендов врачей.</div></div></div>
+      <div class="diag diag-ok"><div class="diag-ico">🟢</div><div><div class="diag-t">Сильная база под премиум</div><div class="diag-d">13 врачей, дерматологи, лицензия, оборудование, широкий прайс, график 09–22. На рынке, где 44% услуг — вне клиник, это готовая отстройка. Не транслируется.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- JTBD -->
+<div id="jtbd" class="section">
+  <div class="section-header"><div class="section-title">JTBD — зачем идут к косметологу</div><div class="section-line"></div></div>
+  <p class="section-note">Пациент покупает не «процедуру», а работу, которую хочет выполнить. Это определяет офферы и контент.</p>
+  <div class="grid g3">
+    <div class="jtbd-card"><div class="jtbd-type" style="color:var(--brand)">Функциональная</div><div class="jtbd-job">«Выглядеть свежее и моложе своего возраста»</div><div class="jtbd-trigger"><strong>Когда:</strong> замечает морщины, «уставшее лицо», фото не нравятся.</div><div style="margin-top:10px;padding:10px 12px;background:var(--brand-light);border-radius:8px;font-size:12px;color:var(--brand)">→ Ответ: до/после, план процедур, ботулинотерапия/аппаратка</div></div>
+    <div class="jtbd-card"><div class="jtbd-type" style="color:var(--green)">Эмоциональная</div><div class="jtbd-job">«Чувствовать уверенность, нравиться себе в зеркале»</div><div class="jtbd-trigger"><strong>Когда:</strong> событие, новый этап, «хочу за собой поухаживать».</div><div style="margin-top:10px;padding:10px 12px;background:var(--green-bg);border-radius:8px;font-size:12px;color:var(--green)">→ Ответ: «бережно и естественно», забота, индивидуальный подход</div></div>
+    <div class="jtbd-card"><div class="jtbd-type" style="color:var(--orange)">Работа «избегания»</div><div class="jtbd-job">«Не стать „переделанной“ и не попасть к неумехе»</div><div class="jtbd-trigger"><strong>Когда:</strong> видела плохие результаты у знакомых, боится «губ-уточек».</div><div style="margin-top:10px;padding:10px 12px;background:var(--orange-bg);border-radius:8px;font-size:12px;color:var(--orange)">→ Ответ: естественность как позиция, врачи, лицензия, кейсы</div></div>
+    <div class="jtbd-card"><div class="jtbd-type" style="color:var(--red)">Безопасность / медицинская</div><div class="jtbd-job">«Сделать у врача, а не в салоне без лицензии»</div><div class="jtbd-trigger"><strong>Когда:</strong> понимает риски инъекций, хочет доказательный подход.</div><div style="margin-top:10px;padding:10px 12px;background:var(--red-bg);border-radius:8px;font-size:12px;color:var(--red)">→ Ответ: дерматологи, лицензия, диагностика, сертифицированные препараты</div></div>
+    <div class="jtbd-card"><div class="jtbd-type" style="color:var(--brand)">Проблемная (акне/кожа)</div><div class="jtbd-job">«Решить акне/проблемы кожи по-медицински»</div><div class="jtbd-trigger"><strong>Когда:</strong> устала от «домашних средств», нужен врач-дерматолог.</div><div style="margin-top:10px;padding:10px 12px;background:var(--brand-light);border-radius:8px;font-size:12px;color:var(--brand)">→ Ответ: лечение акне от 3500, дерматология, план</div></div>
+    <div class="jtbd-card"><div class="jtbd-type" style="color:var(--text-muted)">Статусная</div><div class="jtbd-job">«Ходить в клинику „для своих“, премиум-уровня»</div><div class="jtbd-trigger"><strong>Когда:</strong> ценит сервис и бренд, готова платить за уровень.</div><div style="margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:8px;font-size:12px;color:var(--text-muted)">→ Ответ: «Ferrari аппаратов», интерьер, сервис, эксклюзивность</div></div>
+  </div>
+</div>
+
+<!-- ПЕРСОНЫ -->
+<div id="personas" class="section">
+  <div class="section-header"><div class="section-title">Персоны пациентов</div><div class="section-line"></div></div>
+  <div class="grid g3">
+    <div class="persona">
+      <div class="persona-avatar" style="background:var(--brand-light)">💼</div>
+      <div class="persona-name">Елена, 42</div>
+      <div class="persona-role">Anti-age · ядро выручки</div>
+      <div class="persona-row"><span class="persona-lbl">Контекст</span><span class="persona-val">Руководитель/предприниматель, доход выше среднего</span></div>
+      <div class="persona-row"><span class="persona-lbl">Запрос</span><span class="persona-val">Ботокс, контурная пластика, аппаратный лифтинг «в системе»</span></div>
+      <div class="persona-row"><span class="persona-lbl">Барьер</span><span class="persona-val">Страх «переделанности», нужен врач, которому доверяет</span></div>
+      <div class="persona-row"><span class="persona-lbl">Триггер</span><span class="persona-val">До/после, отзывы врача, естественный результат</span></div>
+      <div class="persona-row"><span class="persona-lbl">Где ищет</span><span class="persona-val">Instagram, Яндекс.Карты, ПроДокторов, рекомендации</span></div>
+      <div style="margin-top:10px"><span class="badge b-brand">Высокий LTV 💰</span></div>
+    </div>
+    <div class="persona">
+      <div class="persona-avatar" style="background:#FCE7F3">💄</div>
+      <div class="persona-name">Настя, 27</div>
+      <div class="persona-role">Губы · чистки · «поддерживаю себя»</div>
+      <div class="persona-row"><span class="persona-lbl">Контекст</span><span class="persona-val">Активная в соцсетях, следит за трендами красоты</span></div>
+      <div class="persona-row"><span class="persona-lbl">Запрос</span><span class="persona-val">Коррекция губ, чистка, уходовые процедуры</span></div>
+      <div class="persona-row"><span class="persona-lbl">Барьер</span><span class="persona-val">Цена, «естественно ли получится», доверие к мастеру</span></div>
+      <div class="persona-row"><span class="persona-lbl">Триггер</span><span class="persona-val">Красивый визуал, reels процедур, отзывы ровесниц</span></div>
+      <div class="persona-row"><span class="persona-lbl">Где сидит</span><span class="persona-val">Instagram, TikTok, VK, Telegram</span></div>
+      <div style="margin-top:10px"><span class="badge b-orange">Приток через визуал</span></div>
+    </div>
+    <div class="persona">
+      <div class="persona-avatar" style="background:var(--green-bg)">🩺</div>
+      <div class="persona-name">Ирина, 34</div>
+      <div class="persona-role">Проблемная кожа / акне · дерматология</div>
+      <div class="persona-row"><span class="persona-lbl">Контекст</span><span class="persona-val">Долго боролась с кожей сама, хочет к врачу</span></div>
+      <div class="persona-row"><span class="persona-lbl">Запрос</span><span class="persona-val">Лечение акне, дерматологический план, аппаратка</span></div>
+      <div class="persona-row"><span class="persona-lbl">Барьер</span><span class="persona-val">Разочарование прошлым опытом, хочет доказательность</span></div>
+      <div class="persona-row"><span class="persona-lbl">Триггер</span><span class="persona-val">Врач-дерматолог, кейсы лечения, экспертный контент</span></div>
+      <div class="persona-row"><span class="persona-lbl">Где ищет</span><span class="persona-val">Яндекс, отзовики, экспертные посты/видео</span></div>
+      <div style="margin-top:10px"><span class="badge b-green">Медицинский трафик</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- КОНКУРЕНТЫ -->
+<div id="competitors" class="section">
+  <div class="section-header"><div class="section-title">Конкурентный ландшафт · премиум-косметология СПб</div><div class="section-line"></div></div>
+  <p class="section-note">По открытым данным и рейтингам (vc.ru Bayes MedRating, ПроДокторов, Zoon, июль 2026). Угроза = насколько напрямую перехватывают премиум-пациента CosmoExpert.</p>
+  <div class="card">
+    <div class="comp-head">
+      <div class="comp-head-lbl">Клиника</div>
+      <div class="comp-head-lbl">Позиционирование</div>
+      <div class="comp-head-lbl">Сильные стороны</div>
+      <div class="comp-head-lbl">Слабые места</div>
+      <div class="comp-head-lbl">Угроза</div>
+    </div>
+    <div class="comp-row highlight-row">
+      <div><div class="comp-name" style="color:var(--brand)">CosmoExpert</div><div class="comp-city">Обводный канал · СПб</div></div>
+      <div class="comp-text">«Индивидуально и бережно», «Ferrari аппаратов», премиум-эстетика</div>
+      <div class="comp-text">13 врачей, дерматологи, лицензия, оборудование, график 09–22</div>
+      <div class="comp-text">Нет Instagram, VK/YT не наполнены, репутация не капитализирована, низкая узнаваемость</div>
+      <span class="badge b-brand">Наш клиент</span>
+    </div>
+    <div class="comp-row">
+      <div><div class="comp-name">Luaclinic</div><div class="comp-city">СПб · лидер рейтинга</div></div>
+      <div class="comp-text">Лидер по раскрытию врачей и широте прайса</div>
+      <div class="comp-text">Прозрачность, сертифицированное оборудование, комплексные протоколы, репутация</div>
+      <div class="comp-text">Высокая планка цен, поток → меньше камерности</div>
+      <span class="badge b-red">Высокая</span>
+    </div>
+    <div class="comp-row">
+      <div><div class="comp-name">Медиэстетик</div><div class="comp-city">сеть · с 1997</div></div>
+      <div class="comp-text">Международная сеть, 5 клиник, +пластика/трихология</div>
+      <div class="comp-text">Бренд, масштаб, доверие, полный спектр, узнаваемость</div>
+      <div class="comp-text">Сетевая обезличенность, дороже, «конвейер»</div>
+      <span class="badge b-red">Высокая</span>
+    </div>
+    <div class="comp-row">
+      <div><div class="comp-name">Милано</div><div class="comp-city">2 филиала · центр</div></div>
+      <div class="comp-text">Клиника с 2011, команда 25 врачей, стаж 10+ лет</div>
+      <div class="comp-text">Локация в центре, большая команда, опыт, репутация</div>
+      <div class="comp-text">Высокий ценовой сегмент, загрузка</div>
+      <span class="badge b-yellow">Средняя-высокая</span>
+    </div>
+    <div class="comp-row">
+      <div><div class="comp-name">ARclinic</div><div class="comp-city">с 2016 · anti-age</div></div>
+      <div class="comp-text">Многопрофильный центр антивозрастной медицины</div>
+      <div class="comp-text">Комплексный anti-age, аппаратное+инъекции+эстетика</div>
+      <div class="comp-text">Широкий фокус размывает специализацию</div>
+      <span class="badge b-yellow">Средняя</span>
+    </div>
+    <div class="comp-row">
+      <div><div class="comp-name">Эстетика тела</div><div class="comp-city">с 2012 · аппаратка</div></div>
+      <div class="comp-text">INMODE, SHARPLIGHT, HydraFacial — топ-оборудование</div>
+      <div class="comp-text">Сильный аппаратный парк, лазерные процедуры</div>
+      <div class="comp-text">Акцент на «тело/аппараты», слабее инъекционная эстетика лица</div>
+      <span class="badge b-yellow">Средняя (аппаратка)</span>
+    </div>
+    <div class="comp-row">
+      <div><div class="comp-name">Салоны без лицензии</div><div class="comp-city">кабинеты · «на дому»</div></div>
+      <div class="comp-text">Дёшево, «ботокс за пол-цены» (44% рынка вне клиник)</div>
+      <div class="comp-text">Низкая цена, доступность, сарафан</div>
+      <div class="comp-text">Нет лицензии, риск, нет гарантий — уязвимы к теме безопасности</div>
+      <span class="badge b-yellow">Средняя (по цене)</span>
+    </div>
+  </div>
+</div>
+
+<!-- МАТРИЦА -->
+<div id="matrix" class="section">
+  <div class="section-header"><div class="section-title">Сравнительная матрица</div><div class="section-line"></div></div>
+  <div class="card">
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead><tr>
+          <th class="param">Параметр</th>
+          <th class="highlight">CosmoExpert</th>
+          <th>Luaclinic</th>
+          <th>Медиэстетик</th>
+          <th>Милано</th>
+          <th>Эстетика тела</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="param">Лицензия + врачи-дерматологи</td><td class="highlight"><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td class="param">Премиум-оборудование</td><td class="highlight"><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="partial">~</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td class="param">Позиционирование «естественность»</td><td class="highlight"><span class="check">✓</span></td><td><span class="partial">~</span></td><td><span class="cross">✗</span></td><td><span class="partial">~</span></td><td><span class="partial">~</span></td></tr>
+          <tr><td class="param">Instagram / VK (визуал до/после)</td><td class="highlight"><span class="cross">✗</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td class="param">Рейтинг/отзывы на отзовиках</td><td class="highlight"><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td class="param">Яндекс.Карты прокачаны</td><td class="highlight"><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="partial">~</span></td></tr>
+          <tr><td class="param">Узнаваемость бренда</td><td class="highlight"><span class="cross">✗</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="partial">~</span></td><td><span class="partial">~</span></td></tr>
+          <tr><td class="param">Прозрачные цены на сайте</td><td class="highlight"><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="partial">~</span></td><td><span class="partial">~</span></td><td><span class="partial">~</span></td></tr>
+          <tr><td class="param">Экспертный контент (видео/блог)</td><td class="highlight"><span class="cross">✗</span></td><td><span class="partial">~</span></td><td><span class="check">✓</span></td><td><span class="partial">~</span></td><td><span class="partial">~</span></td></tr>
+          <tr><td class="param">Программа удержания / LTV</td><td class="highlight"><span class="partial">?</span></td><td><span class="partial">~</span></td><td><span class="check">✓</span></td><td><span class="partial">~</span></td><td><span class="partial">~</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-note" style="margin-top:14px;margin-bottom:0">Вывод: по <strong>медицине и продукту</strong> (врачи, лицензия, оборудование, прозрачные цены, «естественность») CosmoExpert на равных или выигрывает. Проседает по <strong>дистрибуции</strong>: соцсети, репутация, узнаваемость, контент. Клиника уровня «Ferrari», которую не видно на витрине.</p>
+  </div>
+</div>
+
+<!-- ПОЗИЦИОНИРОВАНИЕ -->
+<div id="positioning" class="section">
+  <div class="section-header"><div class="section-title">Карта позиционирования</div><div class="section-line"></div></div>
+  <p class="section-note">Оси: масс-маркет ↔ премиум · «фабрика красоты» ↔ доказательная медицина/естественность. CosmoExpert метит в правый-верхний угол — но пока молчит, и это место занимают те, кого слышно.</p>
+  <div class="pos-map">
+    <div class="axis-x"></div><div class="axis-y"></div>
+    <div class="axis-label al-top">Доказательная медицина / естественность</div>
+    <div class="axis-label al-bottom">«Фабрика красоты» / поток</div>
+    <div class="axis-label al-left">Масс-маркет</div>
+    <div class="axis-label al-right">Премиум</div>
+    <div class="pos-dot" style="left:76%;top:26%"><div class="dot" style="background:var(--brand)"></div><div class="dot-label" style="color:var(--brand)">CosmoExpert</div></div>
+    <div class="pos-dot" style="left:64%;top:34%"><div class="dot" style="background:#be2f21"></div><div class="dot-label">Luaclinic</div></div>
+    <div class="pos-dot" style="left:70%;top:56%"><div class="dot" style="background:#be2f21"></div><div class="dot-label">Медиэстетик</div></div>
+    <div class="pos-dot" style="left:72%;top:44%"><div class="dot" style="background:#888"></div><div class="dot-label">Милано</div></div>
+    <div class="pos-dot" style="left:58%;top:60%"><div class="dot" style="background:#888"></div><div class="dot-label">Эстетика тела</div></div>
+    <div class="pos-dot" style="left:60%;top:48%"><div class="dot" style="background:#c96"></div><div class="dot-label">ARclinic</div></div>
+    <div class="pos-dot" style="left:22%;top:78%"><div class="dot" style="background:#aaa"></div><div class="dot-label">Салоны без лицензии</div></div>
+  </div>
+</div>
+
+<!-- SWOT -->
+<div id="swot" class="section">
+  <div class="section-header"><div class="section-title">SWOT</div><div class="section-line"></div></div>
+  <div class="swot-grid">
+    <div class="swot-card swot-s"><div class="swot-label">Сильные стороны</div><ul class="swot-list">
+      <li>Сильная репутация: 5.0 на 2ГИС (201 отзыв), 166 на ПроДокторов, награды ПроДокторов'25</li>
+      <li>13 врачей, дерматологи, лицензия — медицинская легитимность</li>
+      <li>Премиум-оборудование («Ferrari аппаратов»)</li>
+      <li>Позиция «естественность и бережность» — отстройка от «переделанных»</li>
+      <li>Прозрачный прайс, график 09–22, высокий LTV</li>
+    </ul></div>
+    <div class="swot-card swot-w"><div class="swot-label">Слабые стороны</div><ul class="swot-list">
+      <li>Нет Instagram, визуальный контент «до/после» не системный</li>
+      <li>VK/YouTube есть, но не работают на охват и таргет</li>
+      <li>Репутация не капитализирована в контент и рекламу</li>
+      <li>Низкая узнаваемость бренда vs сетевые клиники</li>
+      <li>Оффер яркий, но не переведён в выгоду и доверие</li>
+    </ul></div>
+    <div class="swot-card swot-o"><div class="swot-label">Возможности</div><ul class="swot-list">
+      <li>Рынок +15–20%/год, ботокс +50% процедур</li>
+      <li>44% ботокса — вне клиник → тема безопасности = контент и отстройка</li>
+      <li>Визуальный контент врачей → дешёвый органический поток</li>
+      <li>Управляемая репутация → рост записей с Карт/отзовиков</li>
+      <li>Программа удержания и абонементы → рост LTV</li>
+    </ul></div>
+    <div class="swot-card swot-t"><div class="swot-label">Угрозы</div><ul class="swot-list">
+      <li>Сильные бренды (Luaclinic, Медиэстетик, Милано) с сильными соцсетями</li>
+      <li>Демпинг салонов/кабинетов без лицензии</li>
+      <li>Рост стоимости привлечения в перегретой нише</li>
+      <li>Зависимость от отдельных врачей (уходят — уводят пациентов)</li>
+      <li>Регуляторные ограничения на рекламу медуслуг</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ВОРОНКА -->
+<div id="funnel" class="section">
+  <div class="section-header"><div class="section-title">Воронка: где теряем пациента</div><div class="section-line"></div></div>
+  <div class="funnel-step"><div class="funnel-bar" style="background:var(--brand-mid)"></div><div class="funnel-body"><div class="funnel-stage">Осведомлённость</div><div class="funnel-desc">Instagram/VK «до/после», Яндекс.Карты, отзовики, локальный поиск, экспертный контент врачей.</div></div></div>
+  <div class="funnel-gap">нет визуальных соцсетей и управляемой репутации — клиника невидима на этапе выбора</div>
+  <div class="funnel-step"><div class="funnel-bar" style="background:var(--brand)"></div><div class="funnel-body"><div class="funnel-stage">Интерес → сайт</div><div class="funnel-desc">Портфолио до/после, цены, «индивидуальный план». База есть.</div></div></div>
+  <div class="funnel-gap">на сайт ещё надо попасть — трафик сверху не сформирован</div>
+  <div class="funnel-step"><div class="funnel-bar" style="background:var(--brand)"></div><div class="funnel-body"><div class="funnel-stage">Запись → консультация</div><div class="funnel-desc">Онлайн-запись + TG/WhatsApp, диагностика, план процедур. Сильный этап.</div></div></div>
+  <div class="funnel-gap">нет прогрева перед записью — часть сомневающихся не доходит</div>
+  <div class="funnel-step"><div class="funnel-bar" style="background:var(--green)"></div><div class="funnel-body"><div class="funnel-stage">Процедура → удержание (LTV)</div><div class="funnel-desc">Должно быть: напоминания, абонементы, программы поддержки, реактивация. Здесь основная прибыль косметологии.</div></div></div>
+</div>
+
+<!-- ТОЧКИ РОСТА -->
+<div id="growth" class="section">
+  <div class="section-header"><div class="section-title">Точки роста — приоритеты</div><div class="section-line"></div></div>
+  <div class="grid g2">
+    <div class="growth-card"><div class="growth-num" style="background:var(--red-bg);color:var(--red)">1</div><div class="growth-body"><div class="growth-title">Визуальная витрина: Instagram + оживить VK/YouTube</div><div class="growth-desc">Главный дефицит — контент «до/после». Запустить Instagram, наполнить существующие VK/YouTube: результаты, лица и экспертиза врачей, reels процедур → органический поток и площадка под таргет.</div><div class="growth-meta"><span class="badge b-red">Критично</span><span class="badge b-brand">Высокий эффект</span></div></div></div>
+    <div class="growth-card"><div class="growth-num">2</div><div class="growth-body"><div class="growth-title">Прокачать Яндекс.Карты / 2ГИС</div><div class="growth-desc">Фото, услуги, ответы на отзывы, рейтинг. Для локальной клиники — самый дешёвый горячий трафик «косметолог рядом».</div><div class="growth-meta"><span class="badge b-yellow">Быстро</span><span class="badge b-brand">Локальный поток</span></div></div></div>
+    <div class="growth-card"><div class="growth-num">3</div><div class="growth-body"><div class="growth-title">Капитализировать репутацию 5.0</div><div class="growth-desc">200+ отзывов и награды ПроДокторов'25 уже есть — вынести в контент, рекламу, соцдоказательство на сайте и в таргете. Плюс поддерживать поток новых отзывов.</div><div class="growth-meta"><span class="badge b-yellow">2–4 недели</span><span class="badge b-brand">Доверие</span></div></div></div>
+    <div class="growth-card"><div class="growth-num">4</div><div class="growth-body"><div class="growth-title">Контент «безопасность и естественность»</div><div class="growth-desc">Играть на теме «44% ботокса — вне клиник». Врачи, лицензия, доказательность vs салоны. Отстройка + доверие.</div><div class="growth-meta"><span class="badge b-green">Позиционирование</span></div></div></div>
+    <div class="growth-card"><div class="growth-num">5</div><div class="growth-body"><div class="growth-title">Программа удержания / абонементы</div><div class="growth-desc">Напоминания, курсы процедур, лояльность. LTV — главный рычаг прибыли в косметологии, сейчас недоиспользован.</div><div class="growth-meta"><span class="badge b-orange">LTV</span></div></div></div>
+    <div class="growth-card"><div class="growth-num">6</div><div class="growth-body"><div class="growth-title">Перевести оффер в выгоду</div><div class="growth-desc">«Ferrari аппаратов» → «результат, который не выглядит сделанным, у врачей с лицензией». Оффер под каждую персону.</div><div class="growth-meta"><span class="badge b-green">Конверсия сайта</span></div></div></div>
+  </div>
+</div>
+
+<!-- РОАДМАП -->
+<div id="roadmap" class="section">
+  <div class="section-header"><div class="section-title">Роадмап</div><div class="section-line"></div></div>
+  <div class="grid g3">
+    <div class="phase-card ph1"><div class="phase-lbl">Фаза 1</div><div class="phase-title">Стать видимыми</div><div class="phase-period">Недели 1–4</div><ul class="phase-list"><li>Запуск Instagram, оживить VK/YouTube</li><li>Усилить Яндекс.Карты (фото/ответы)</li><li>Вынести репутацию 5.0 на сайт/в рекламу</li><li>Оффер сайта в выгоду</li></ul></div>
+    <div class="phase-card ph2"><div class="phase-lbl">Фаза 2</div><div class="phase-title">Построить поток</div><div class="phase-period">Недели 4–10</div><ul class="phase-list"><li>Контент-система «до/после» + врачи</li><li>Таргет VK на записи</li><li>Тема безопасности/естественности</li><li>Прогрев перед записью</li></ul></div>
+    <div class="phase-card ph3"><div class="phase-lbl">Фаза 3</div><div class="phase-title">Масштаб и LTV</div><div class="phase-period">Месяцы 3–5</div><ul class="phase-list"><li>Программа удержания/абонементы</li><li>Экспертный видео-контент</li><li>Личные бренды врачей</li><li>Реферальная механика</li></ul></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div id="cta" class="section">
+  <div class="cta-block">
+    <div class="cta-title">Клиника уровня «Ferrari» — на витрине её не видно.</div>
+    <div class="cta-desc">Медицина, врачи, оборудование и репутация (5.0, 200+ отзывов, награды) сильнее, чем это транслируется. Рынок растёт на 20% в год. Задача — расширить верх воронки: визуальная витрина «до/после», охватный контент, узнаваемость — и капитализировать то, что уже есть. Ближайший шаг — созвон: закрываем цифры (поток, чек, LTV, бюджет) и переводим аудит в план.</div>
+    <div class="cta-btns">
+      <a class="btn btn-white" href="#growth">6 точек роста</a>
+      <a class="btn btn-ghost" href="#roadmap">Роадмап 3 фазы</a>
+    </div>
+  </div>
+  <p class="section-note" style="text-align:center;margin-top:16px">Аудит v1 · открытый ресёрч (июль 2026). Рыночные цифры — РБК/inpharm. Метрики клиники и рейтинги отзовиков уточняются на созвоне.</p>
+</div>
+
+</div></div></div>
+
+<nav class="mob-nav">
+  <a class="mob-nav-item active" href="#metrics"><span class="micon">📊</span>Метрики</a>
+  <a class="mob-nav-item" href="#market"><span class="micon">📈</span>Рынок</a>
+  <a class="mob-nav-item" href="#diagnosis"><span class="micon">🔍</span>Диагноз</a>
+  <a class="mob-nav-item" href="#personas"><span class="micon">👤</span>Персоны</a>
+  <a class="mob-nav-item" href="#competitors"><span class="micon">🏁</span>Конкур.</a>
+  <a class="mob-nav-item" href="#matrix"><span class="micon">🗂</span>Матрица</a>
+  <a class="mob-nav-item" href="#positioning"><span class="micon">🗺</span>Позиц.</a>
+  <a class="mob-nav-item" href="#swot"><span class="micon">⚖️</span>SWOT</a>
+  <a class="mob-nav-item" href="#growth"><span class="micon">🚀</span>Рост</a>
+  <a class="mob-nav-item" href="#roadmap"><span class="micon">📅</span>План</a>
+</nav>
+
+<script>
+  const links = [...document.querySelectorAll('.nav-item, .mob-nav-item')];
+  const secs = [...document.querySelectorAll('.section')];
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ const id=e.target.id; links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+id)); } });
+  }, {rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
